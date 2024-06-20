@@ -1,0 +1,40 @@
+{
+  "name": "notes-ng",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/common": "18.2.14",
+    "@angular/compiler": "18.2.14",
+    "@angular/core": "18.2.14",
+    "@angular/platform-browser": "18.2.14",
+    "rxjs": "7.8.1",
+    "tslib": "2.6.2",
+    "zone.js": "0.14.10"
+  },
+  "devDependencies": {
+    "@angular/build": "18.2.21",
+    "@angular/cli": "18.2.21",
+    "@angular/compiler-cli": "18.2.14",
+    "typescript": "5.4.5"
+  },
+  "overrides": {
+    "@babel/core": "7.29.21",
+    "ajv@8": "8.20.0",
+    "esbuild": "0.25.12",
+    "glob": "14.0.9",
+    "minimatch": "11.0.20",
+    "picomatch@4": "4.0.7",
+    "piscina": "4.9.4",
+    "postcss": "8.5.35",
+    "rollup": "4.71.1",
+    "semver@7": "7.8.6",
+    "tar": "7.5.24",
+    "tmp": "0.2.7",
+    "vite": "6.4.6"
+  }
+}

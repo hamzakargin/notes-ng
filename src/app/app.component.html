@@ -1,0 +1,41 @@
+<div class="layout">
+  <aside>
+    <div class="top">
+      <h1>Notes</h1>
+      <button (click)="create()">New</button>
+    </div>
+    <input
+      type="search"
+      placeholder="Search"
+      aria-label="Search notes"
+      [value]="query()"
+      (input)="search($event)"
+    />
+    <nav id="list">
+      @for (note of visible(); track note.id) {
+        <button [class.active]="note.id === openId()" (click)="openId.set(note.id)">
+          <strong>{{ note.pinned ? '★ ' : '' }}{{ title(note) }}</strong>
+          <small>{{ note.edited | date: 'd MMM, HH:mm' }}</small>
+        </button>
+      } @empty {
+        <p>{{ query() ? 'No matches.' : 'No notes yet.' }}</p>
+      }
+    </nav>
+  </aside>
+  <section>
+    @if (open(); as note) {
+      <div class="actions">
+        <button (click)="pin(note)">{{ note.pinned ? 'Unpin' : 'Pin' }}</button>
+        <button (click)="remove(note)">Delete</button>
+      </div>
+      <textarea
+        aria-label="Note"
+        placeholder="First line becomes the title"
+        [value]="note.body"
+        (input)="edit(note, $event)"
+      ></textarea>
+    } @else {
+      <p class="hint">Pick a note or create one.</p>
+    }
+  </section>
+</div>
